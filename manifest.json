@@ -1,0 +1,78 @@
+{
+  "name": "gopeed-extension-nexusmods",
+  "title": "Nexus Mods（N 网）Mod 下载助手",
+  "description": "支持搜索、解析并下载 Nexus Mods 上的 Mod 文件。解析 Mod 页面 URL（含 ?tab=files 与 file_id 参数）获取文件列表，并为每个文件生成 CDN 直链进行下载。",
+  "author": "CUIGUFUFU",
+  "version": "1.0.0",
+  "homepage": "https://github.com/CUIGUFUFU/gopeed-extension-nexusmods",
+  "repository": {
+    "url": "https://github.com/CUIGUFUFU/gopeed-extension-nexusmods"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "*://www.nexusmods.com/*"
+        ]
+      },
+      "entry": "index.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "cookie",
+      "title": "Nexus Mods 登录 Cookie",
+      "description": "登录 nexusmods.com 后在浏览器中复制的 Cookie。用于生成免费账号的 CDN 直链（匿名访问会被 Cloudflare 拦截）。",
+      "type": "string",
+      "required": false,
+      "value": ""
+    },
+    {
+      "name": "apiKey",
+      "title": "Nexus Mods API Key",
+      "description": "可选。Nexus Mods 账号 API Key（https://next.nexusmods.com/settings/api-tokens）。配置后可优先使用官方下载链接接口；Premium 账号可获得更多加速通道。",
+      "type": "string",
+      "required": false,
+      "value": ""
+    },
+    {
+      "name": "defaultGame",
+      "title": "默认游戏（搜索用）",
+      "description": "搜索时的默认游戏域名，如 skyrimspecialedition、stardewvalley。搜索链接未指定游戏时使用。",
+      "type": "string",
+      "required": false,
+      "value": ""
+    },
+    {
+      "name": "includeOldVersions",
+      "title": "包含旧版本文件",
+      "description": "是否在文件列表中包含旧版本文件（默认仅主文件与可选文件）。",
+      "type": "boolean",
+      "required": false,
+      "value": false
+    },
+    {
+      "name": "maxResults",
+      "title": "搜索最大结果数",
+      "description": "搜索模式下最多返回的 Mod 数量。",
+      "type": "number",
+      "required": false,
+      "value": 10
+    },
+    {
+      "name": "sort",
+      "title": "搜索排序方式",
+      "description": "搜索结果排序：endorsements（点赞数）、downloads（下载数）、name（名称）、recent（最近更新）。",
+      "type": "string",
+      "required": false,
+      "value": "endorsements",
+      "options": [
+        { "label": "点赞数最多", "value": "endorsements" },
+        { "label": "下载数最多", "value": "downloads" },
+        { "label": "按名称排序", "value": "name" },
+        { "label": "最近更新", "value": "recent" }
+      ]
+    }
+  ]
+}
